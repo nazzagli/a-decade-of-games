@@ -1,0 +1,12 @@
+# Raw personal exports — never commit
+data/raw/
+*.sqlite3*
+Takeout*/
+
+# Python
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+
+# macOS
+.DS_Store
