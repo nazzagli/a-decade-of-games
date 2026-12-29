@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A decade of games</title>
+<meta name="author" content="Naz Zağlı">
 <meta name="description" content="Four small games built from my own App Store history: 291 mobile games, 2018 to 2026.">
 <meta property="og:title" content="A decade of games">
 <meta property="og:description" content="Four small games built from my own App Store history: 291 mobile games, 2018 to 2026.">
@@ -19,10 +20,18 @@ button{font:inherit;font-weight:600;border:0;cursor:pointer;min-height:46px;padd
 #top{background:#ffe14d;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:48px max(20px,calc((100% - 980px)/2))}
 #top h1{font-size:clamp(52px,12vw,128px);line-height:.92;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
 #top p{font-size:clamp(18px,2.4vw,23px);max-width:34em;margin:22px 0 34px;line-height:1.35}
-#menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
-#menu button{text-align:left;border-radius:24px;padding:20px 22px;font-size:17px;font-weight:500;line-height:1.25;color:#1c2340;box-shadow:0 6px 0 rgb(28 35 64/.22);transition:transform .12s}
-#menu button:hover{transform:translateY(-3px)}#menu button:active{transform:translateY(4px)}#menu b{display:block;font-size:26px;font-weight:700;margin-bottom:4px}
-#menu .t0{background:#8fe3e0}#menu .t1{background:#bfe67a}#menu .t2{background:#1f64d8;color:#fff}#menu .t3{background:#6a45d6;color:#fff}
+#menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(14px,3vw,36px);max-width:860px}
+#menu button{background:none;color:#1c2340;padding:0;border-radius:24px;font-weight:500;font-size:16px;line-height:1.25;text-align:center;display:block}
+#menu b{display:block;font-size:20px;font-weight:700;margin:12px 0 2px}#menu span{display:block}
+.ico{display:block;width:100%;aspect-ratio:1;border-radius:22.5%;box-shadow:0 8px 0 rgb(28 35 64/.2);transition:transform .16s}
+#menu button:hover .ico{transform:translateY(-6px) rotate(-2deg)}#menu button:active .ico{transform:translateY(4px) scale(.97)}
+@media(max-width:640px){#menu{grid-template-columns:1fr 1fr;gap:26px 24px;max-width:340px}}
+.chap{min-height:100svh;display:flex;align-items:center;justify-content:center;gap:clamp(24px,5vw,64px);padding:40px 24px;color:#1c2340}
+.chap .ico{width:clamp(150px,26vw,280px);flex:none}.chap h2{font-size:clamp(44px,8vw,92px);line-height:.95;letter-spacing:-.02em;font-weight:700}
+.chap p{font-size:clamp(17px,2vw,21px);max-width:26em}.chap .no{font-weight:700;margin-bottom:8px}.chap .q{font-size:clamp(22px,3vw,32px);font-weight:700;line-height:1.15;margin:16px 0 6px}
+.chap button{margin-top:24px;min-height:58px;border-radius:29px;padding:8px 44px;font-size:21px}
+@media(max-width:700px){.chap{flex-direction:column;align-items:flex-start;padding:40px 28px}}
+#foot{background:#ffe14d;padding:44px 24px;text-align:center}#foot b{display:block;font-size:clamp(30px,5vw,44px);line-height:1.1}#foot a{color:inherit}
 #rain{
 
 #r_fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
@@ -38,7 +47,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
 #r_rt button{background:rgb(255 255 255/.8);color:#1c2340;min-height:44px;padding:6px 16px}
 #r_sc{position:absolute;right:18px;top:64px;color:#1c2340;text-align:right;font-weight:600;line-height:1.1;pointer-events:none}#r_sc b{display:block;font-size:34px;line-height:1}
 .card{position:absolute;left:16px;right:16px;top:50%;transform:translateY(-50%);max-width:480px;margin:auto;background:#fff;color:#1c2340;border-radius:26px;padding:20px;box-shadow:0 7px 0 rgb(28 35 64/.22)}
-.fin{text-align:center;max-width:380px}.fin h2{margin-bottom:14px}.card h2{font-size:clamp(26px,4vw,34px);line-height:1.08}.card p{font-size:17px;margin:8px 0 14px}
+.fin{text-align:center;max-width:380px}.fin h2{margin-bottom:14px}.card h2{font-size:clamp(26px,4vw,34px);line-height:1.08}.card p{font-size:17px;margin:8px 0 14px}.card p b{display:block;font-size:20px;line-height:1.25;margin-bottom:6px}
 
 #r_pn{padding:10px 16px 12px;max-width:900px;width:100%;margin:auto}
 #r_key{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;font-weight:600;justify-content:center}
@@ -151,9 +160,33 @@ main{position:relative;height:100svh;min-height:640px;overflow:hidden;user-selec
 #d_lc u{position:absolute;width:15px;height:15px;border-radius:50%;border:3px solid #fff;transform:translate(-50%,-50%)}#d_lc b{position:absolute;line-height:1.15;font-size:17px;white-space:nowrap}#d_lc span{position:absolute;top:100%;margin-top:6px;transform:translateX(-50%);font-size:15px;white-space:nowrap}
 
 }
-#b_card.fin h2,#c_card.fin h2{margin-bottom:14px}#c_card.fin p{margin-top:-6px}</style></head><body>
-<header id="top"><h1>A decade of games</h1><p>From 2018 to 2026 I downloaded 291 games on my phone. I asked Apple for my own history and looked for patterns in it. Play four small games to see what I found.</p><div id="menu"><button data-to="rain" class="t0"><b>1. Game rain</b>Catch 291 games as they fall</button><button data-to="holes" class="t1"><b>2. Rabbit holes</b>Find the days I could not stop</button><button data-to="run" class="t2"><b>3. Crowd run</b>Guess which games I kept playing</button><button data-to="pour" class="t3"><b>4. Pour the days</b>Guess when I reached Level 1000</button></div></header>
-<section id="rain" class="game" aria-label="Game rain">
+
+#rain .chap{background:linear-gradient(#5fb0f0,#d3f3f8)}#holes .chap{background:linear-gradient(#b5e574,#72c552)}#run .chap{background:linear-gradient(#8be0f0,#ffeec4)}#pour .chap{background:linear-gradient(#4226b0,#8a5cf0);color:#fff}#pour .chap button{background:#fff;color:#1c2340}
+#rain #r_res .lem{background:#d3f3f8}#rain #r_res .sky{background:#a9dcf5}#rain #r_res .nav{background:#1f4e79}
+#holes #b_res .lem{background:#f4e4c8}#holes #b_res .nav{background:#4a2c1a}
+#run #c_res .lem{background:#ffeec4}#run #c_res .nav{background:#0f5f80}
+#pour #d_res .lem{background:#ddd0ff}#pour #d_res .nav{background:#35208f}
+#b_card.fin h2,#c_card.fin h2,#d_card.fin h2{margin-bottom:14px}#c_card.fin p{margin-top:-6px}</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fa6ee"/><stop offset="1" stop-color="#c9f0f6"/></linearGradient>
+<linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5df62"/><stop offset="1" stop-color="#4fae3c"/></linearGradient>
+<linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fd6ec"/><stop offset="1" stop-color="#1c8fc0"/></linearGradient>
+<linearGradient id="gD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a37d0"/><stop offset="1" stop-color="#a673ff"/></linearGradient>
+<g id="manI"><path d="M-3 16 -5 26M3 16 5 26M-6 6-10 14M6 6 10 13" stroke="#1259d6" stroke-width="4.4" stroke-linecap="round" fill="none"/><path d="M0 7V15" stroke="#3b95ff" stroke-width="11" stroke-linecap="round"/><circle cy="-5" r="7.6" fill="#3b95ff"/><ellipse cx="-2.6" cy="-8" rx="2.4" ry="1.5" fill="#fff" opacity=".55"/></g>
+<symbol id="i-rain" viewBox="0 0 100 100"><rect width="100" height="100" fill="url(#gA)"/><g fill="#fff"><rect x="8" y="17" width="40" height="13" rx="6.5"/><circle cx="22" cy="17" r="9"/><circle cx="34" cy="15" r="11"/><rect x="62" y="30" width="32" height="10" rx="5" opacity=".8"/><circle cx="76" cy="29" r="8" opacity=".8"/></g>
+<rect x="17" y="38" width="17" height="17" rx="5" fill="#2f6fe4" transform="rotate(-14 25 46)"/><circle cx="25.5" cy="46.5" r="3.7" fill="none" stroke="#fff" stroke-width="2.6"/><rect x="60" y="8" width="17" height="17" rx="5" fill="#ffb91c" transform="rotate(12 68 16)"/><path d="M64 13h4v4h5v4h-9z" fill="#fff" transform="rotate(12 68 16)"/><rect x="72" y="48" width="17" height="17" rx="5" fill="#ee4035" transform="rotate(10 80 56)"/><path d="M77 52v9M81 52v9M85 52v9" stroke="#fff" stroke-width="2.2" stroke-linecap="round" transform="rotate(10 80 56)"/>
+<rect x="33" y="51" width="35" height="60" rx="8" fill="#1c2340"/><rect x="36.5" y="55" width="28" height="60" rx="5" fill="#fff3c4"/><rect x="45" y="56.5" width="11" height="3.4" rx="1.7" fill="#1c2340"/><g><rect x="39.5" y="65" width="9.5" height="9.5" rx="3" fill="#2f6fe4"/><rect x="52" y="65" width="9.5" height="9.5" rx="3" fill="#18997a"/><rect x="39.5" y="77.5" width="9.5" height="9.5" rx="3" fill="#ffb91c"/><rect x="52" y="77.5" width="9.5" height="9.5" rx="3" fill="#ee4035"/></g></symbol>
+<symbol id="i-holes" viewBox="0 0 100 100"><rect width="100" height="100" fill="url(#gB)"/><path d="M0 0h25v25H0zM50 0h25v25H50zM25 25h25v25H25zM75 25h25v25H75z" fill="#fff" opacity=".13"/><ellipse cx="50" cy="77" rx="42" ry="17" fill="#8b5a34"/><ellipse cx="50" cy="76" rx="35" ry="12.5" fill="#2a1308"/>
+<g><ellipse cx="38" cy="27" rx="7.5" ry="21" fill="#fff" transform="rotate(-9 38 27)"/><ellipse cx="62" cy="27" rx="7.5" ry="21" fill="#fff" transform="rotate(9 62 27)"/><ellipse cx="38" cy="29" rx="3.5" ry="14.5" fill="#ffb3c4" transform="rotate(-9 38 29)"/><ellipse cx="62" cy="29" rx="3.5" ry="14.5" fill="#ffb3c4" transform="rotate(9 62 29)"/><path d="M26 82V58c0-16 11-21 24-21s24 5 24 21v24c-14 6-34 6-48 0z" fill="#fff"/><ellipse cx="40.5" cy="56" rx="3.4" ry="4.6" fill="#1c2340"/><ellipse cx="59.5" cy="56" rx="3.4" ry="4.6" fill="#1c2340"/><circle cx="41.6" cy="54.3" r="1.3" fill="#fff"/><circle cx="60.6" cy="54.3" r="1.3" fill="#fff"/><ellipse cx="33.5" cy="65" rx="4.5" ry="3" fill="#ffd0da"/><ellipse cx="66.5" cy="65" rx="4.5" ry="3" fill="#ffd0da"/><ellipse cx="50" cy="63" rx="3.2" ry="2.2" fill="#ee6f8d"/><path d="M46.5 68h3.2v5.5h-3.2zM50.3 68h3.2v5.5h-3.2z" fill="#e4e8f3"/></g><path d="M10 80c5 14 75 14 80 0 2 18-82 18-80 0z" fill="#a4683a"/></symbol>
+<symbol id="i-run" viewBox="0 0 100 100"><rect width="100" height="100" fill="url(#gC)"/><path d="M34 22h32l32 78H2z" fill="#7a62e6"/><path d="M36.5 22h27l28 78h-83z" fill="#fff3d6"/><path d="M33 38h34l3.5 10h-41z" fill="#fbdfa9"/><path d="M25 61h50l5 14H20z" fill="#fbdfa9"/>
+<rect x="17" y="13" width="32" height="25" rx="2" fill="#1f7bff"/><rect x="51" y="13" width="32" height="25" rx="2" fill="#e8372c"/><path d="M15 12h70" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M33 19.5v12M27 25.5h12" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/><path d="M61 25.5h12" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/>
+<use href="#manI" transform="translate(37 57) scale(.86)"/><use href="#manI" transform="translate(63 57) scale(.86)"/><use href="#manI" transform="translate(50 53) scale(.8)"/><use href="#manI" transform="translate(28 71)"/><use href="#manI" transform="translate(72 71)"/><use href="#manI" transform="translate(50 70) scale(1.120)"/></symbol>
+<symbol id="i-pour" viewBox="0 0 100 100"><rect width="100" height="100" fill="url(#gD)"/><circle cx="14" cy="22" r="9" fill="#fff" opacity=".1"/><circle cx="88" cy="70" r="13" fill="#fff" opacity=".1"/>
+<g fill="#ffffff33"><path id="tbI" d="M15 34h18v43a9 9 0 0 1-18 0z"/><path d="M41 34h18v43a9 9 0 0 1-18 0z"/><path d="M67 34h18v43a9 9 0 0 1-18 0z"/></g><path d="M15 46h18v31a9 9 0 0 1-18 0z" fill="#ffc21a"/><path d="M41 57h18v20a9 9 0 0 1-18 0z" fill="#3b95ff"/><path d="M67 69h18v8a9 9 0 0 1-18 0z" fill="#ff5a50"/><path d="M50 19v40" stroke="#3b95ff" stroke-width="4.5"/><g fill="#fff" opacity=".45"><rect x="18.5" y="38" width="3" height="34" rx="1.5"/><rect x="44.5" y="38" width="3" height="34" rx="1.5"/><rect x="70.5" y="38" width="3" height="34" rx="1.5"/></g><g fill="none" stroke="#fff" stroke-width="2.6"><path d="M15 34h18v43a9 9 0 0 1-18 0z"/><path d="M41 34h18v43a9 9 0 0 1-18 0z"/><path d="M67 34h18v43a9 9 0 0 1-18 0z"/></g><path d="M12.5 33.5h23M38.5 33.5h23M64.5 33.5h23" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/>
+<g transform="translate(62 15) rotate(-108)"><path d="M-3-12h6v7l7 14q1 3-2 3H-8q-3 0-2-3l7-14z" fill="#1666e0" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></g></symbol>
+</defs></svg>
+<header id="top"><h1>A decade of games</h1><p>From 2018 to 2026 I downloaded 291 games on my phone. I asked Apple for my own history and looked for patterns in it. Play four small games to see what I found.</p><div id="menu"><button data-play="rain"><svg class="ico " viewBox="0 0 100 100" aria-hidden="true"><use href="#i-rain"/></svg><b>Game rain</b><span>Catch 291 games as they fall</span></button><button data-play="holes"><svg class="ico " viewBox="0 0 100 100" aria-hidden="true"><use href="#i-holes"/></svg><b>Rabbit holes</b><span>Find the days I could not stop</span></button><button data-play="run"><svg class="ico " viewBox="0 0 100 100" aria-hidden="true"><use href="#i-run"/></svg><b>Crowd run</b><span>Guess which games I kept playing</span></button><button data-play="pour"><svg class="ico " viewBox="0 0 100 100" aria-hidden="true"><use href="#i-pour"/></svg><b>Pour the days</b><span>Guess when I reached Level 1000</span></button></div></header>
+<section id="rain" class="game" aria-label="Game rain"><div class="chap"><svg class="ico " viewBox="0 0 100 100" aria-hidden="true"><use href="#i-rain"/></svg><div><p class="no">Game 1 of 4</p><h2>Game rain</h2><p class="q">What did I download?</p><p>291 games, from 2018 to 2026, in the order I downloaded them.</p><button data-play="rain">Play</button></div></div>
 
 <main><div id="r_st"><canvas id="r_cv" tabindex="0" role="application" aria-label="Falling app icons. Move the phone with the mouse, your finger or the left and right arrow keys."></canvas>
 <div id="r_hd"><h2 class="gt">Game rain</h2><div id="r_yr">2018</div><p id="r_say"></p></div>
@@ -170,7 +203,7 @@ main{position:relative;height:100svh;min-height:640px;overflow:hidden;user-selec
 <section class="nav"><h2 id="r_sco"></h2><p style="margin:auto">The full analysis is in the notebooks.</p><div><button class="next" data-to="holes">Next game: Rabbit holes</button><button id="r_re">Play again</button><a href="https://github.com/nazzagli/a-decade-of-games/blob/main/notebooks/01_downloads.ipynb">Downloads notebook</a><a href="https://github.com/nazzagli/a-decade-of-games/blob/main/notebooks/04_genres_and_life.ipynb">Genres notebook</a></div></section>
 </div>
 </section>
-<section id="holes" class="game" aria-label="Rabbit holes">
+<section id="holes" class="game" aria-label="Rabbit holes"><div class="chap"><svg class="ico " viewBox="0 0 100 100" aria-hidden="true"><use href="#i-holes"/></svg><div><p class="no">Game 2 of 4</p><h2>Rabbit holes</h2><p class="q">Does one game lead me to the next?</p><p>Sometimes I downloaded several games from one studio on the same day.</p><button data-play="holes">Play</button></div></div>
 
 <main><canvas id="b_cv" tabindex="0" role="application" aria-label="Board of coloured shapes. Tap shapes that are the same and side by side, or press Enter to open the next rabbit hole."></canvas>
 <div id="b_hd"><h2 class="gt">Rabbit holes</h2><div id="b_yr"></div><p id="b_cnt"></p></div>
@@ -187,7 +220,7 @@ main{position:relative;height:100svh;min-height:640px;overflow:hidden;user-selec
 <section class="nav"><h2 id="b_sco"></h2><p style="margin:auto">I can see what I downloaded, but not which ad I tapped.</p><div><button class="next" data-to="run">Next game: Crowd run</button><button id="b_re">Play again</button><a href="https://github.com/nazzagli/a-decade-of-games/blob/main/notebooks/02_rabbit_holes.ipynb">Rabbit holes notebook</a></div></section>
 </div>
 </section>
-<section id="run" class="game" aria-label="Crowd run">
+<section id="run" class="game" aria-label="Crowd run"><div class="chap"><svg class="ico " viewBox="0 0 100 100" aria-hidden="true"><use href="#i-run"/></svg><div><p class="no">Game 3 of 4</p><h2>Crowd run</h2><p class="q">Which games did I keep?</p><p>Some lasted for years, some did not last a day.</p><button data-play="run">Play</button></div></div>
 <main><canvas id="c_cv" tabindex="0" role="application" aria-label="A crowd running down a road. Drag, move the mouse or use the left and right arrow keys to steer it through the gates."></canvas>
 <div id="c_hd"><h2 class="gt">Crowd run</h2><span id="c_md"></span></div>
 <div id="c_rt"><button id="c_ps">Pause</button><button id="c_skip">Skip</button></div><div id="c_nx" hidden></div><div id="c_an" aria-live="polite" hidden></div>
@@ -201,7 +234,7 @@ main{position:relative;height:100svh;min-height:640px;overflow:hidden;user-selec
 <section class="nav"><h2 id="c_sco"></h2><div><button class="next" data-to="pour">Next game: Pour the days</button><button id="c_re">Play again</button><a href="https://github.com/nazzagli/a-decade-of-games/blob/main/notebooks/03_retention.ipynb">Retention notebook</a><a href="https://github.com/nazzagli/a-decade-of-games/blob/main/notebooks/06_names_and_retention.ipynb">Names notebook</a></div></section>
 </div>
 </section>
-<section id="pour" class="game" aria-label="Pour the days">
+<section id="pour" class="game" aria-label="Pour the days"><div class="chap"><svg class="ico " viewBox="0 0 100 100" aria-hidden="true"><use href="#i-pour"/></svg><div><p class="no">Game 4 of 4</p><h2>Pour the days</h2><p class="q">Can a line predict my next move?</p><p>Game Center kept the dates of my levels in one game: Magic Sort.</p><button data-play="pour">Play</button></div></div>
 <main><canvas id="d_cv" tabindex="0" role="application" aria-label="Test tubes and a level chart. Hold the mouse button, your finger or the space bar to pour days into your tube, and let go to stop."></canvas>
 <div id="d_hd"><h2 class="gt">Pour the days</h2></div><div id="d_rt"><button id="d_skip">Skip</button></div><div id="d_ms" aria-live="polite"><b id="d_m1"></b><span id="d_m2"></span></div>
 <div class="card" id="d_card" aria-live="polite"><h2 id="d_ct"></h2><p id="d_cp"></p><button id="d_go"></button></div></main>
@@ -213,9 +246,10 @@ main{position:relative;height:100svh;min-height:640px;overflow:hidden;user-selec
 <section class="nav"><h2 id="d_sco"></h2><div><button class="next" data-to="top">Back to the start</button><button id="d_re">Play again</button><a href="https://github.com/nazzagli/a-decade-of-games/blob/main/notebooks/05_magic_sort.ipynb">Magic Sort notebook</a></div></section>
 </div>
 </section>
+<footer id="foot"><b>Naz Zağlı</b><p>DSA 210 term project, Sabancı University</p><p><a href="https://github.com/nazzagli/a-decade-of-games">See the project on GitHub</a></p></footer>
 <script>
 const calmAll=matchMedia('(prefers-reduced-motion:reduce)').matches,rect=n=>document.querySelector('#'+n+' main').getBoundingClientRect();
-const vis=n=>{const r=rect(n);return r.bottom>0&&r.top<innerHeight},near=n=>Math.abs(rect(n).top)<innerHeight*.35,go=n=>document.getElementById(n).scrollIntoView({behavior:calmAll?'auto':'smooth'});
+const vis=n=>{const r=rect(n);return r.bottom>0&&r.top<innerHeight},near=n=>Math.abs(rect(n).top)<innerHeight*.35,roll=e=>e.scrollIntoView({behavior:calmAll?'auto':'smooth'}),go=n=>roll(document.querySelector('#'+n+' main'));
 {
 // [name, download date, group], oldest first. Groups made from the genres in data/processed/genres.csv
 const G=[
@@ -534,11 +568,11 @@ const cur=t=>{let y=0;while(y<8&&t>=CUT[y]+TURN)y++;return y};
 let S,W=0,H=0,px=0,want=0,last=0,keys=0,trail=[],miss=[],tag=null,flash=0,wet=0,fly=[];
 const fresh=()=>({p:'card',t:-1.6,got:[]});
 
-function card(t,p,b){$('card').hidden=false;$('ct').textContent=t;$('cp').textContent=p;$('go').textContent=b}
+function card(t,p,b){$('card').hidden=false;$('ct').textContent=t;$('cp').innerHTML=p;$('go').textContent=b}
 function ui(){
   $('card').hidden=S.p==='play';const run=S.p==='play'||S.p==='pause';$('rt').hidden=!run;$('sc').hidden=!run;$('card').classList.toggle('fin',S.p==='end');
   $('say').hidden=S.p!=='play'&&S.p!=='pause';$('yr').hidden=S.p==='end';
-  if(S.p==='card')card('It\'s raining games','I downloaded 291 games between 2018 and 2026. Slide the phone left and right and catch as many as you can.','Start');
+  if(S.p==='card')card('It\'s raining games','<b>Move the phone left and right and catch the games.</b>Use your mouse, your touchpad or the ←&nbsp;→&nbsp;keys. On a phone, drag with your finger.<br><br>Every icon is a game I downloaded, and they fall in the order I downloaded them, from 2018 to 2026. When a year ends, its games drop into the chart below.','Start');
   if(S.p==='pause')card('Paused','Take your time.','Keep going');
   if(S.p==='end')card(`You caught ${S.got.filter(Boolean).length} of 291`,'','See the results');
   $('cp').hidden=S.p==='end';
@@ -584,7 +618,7 @@ function phone(){
 }
 function tick(dt,now){
   if(S.p==='play'){
-    const t0=S.t;S.t+=dt;if(keys)want=Math.max(0,Math.min(W,want+keys*dt*W*1.15));
+    const t0=S.t;S.t+=dt;if(keys)want=Math.max(0,Math.min(W,want+keys*dt*Math.min(W,900)*.75));
     px+=(want-px)*Math.min(1,dt*18);px=Math.max(pw()/2,Math.min(W-pw()/2,px));
     let ch=cur(t0)!==cur(S.t);
     CUT.forEach((q,y)=>{if(t0<q&&S.t>=q)gather(y);if(t0<q+LAND&&S.t>=q+LAND)ch=true});
@@ -820,12 +854,12 @@ $('re').onclick=()=>{clearTimeout(auto);S=fresh();reset();ui();go('holes')};
 $('g2').innerHTML=DAYS.filter(d=>d[1].length>2).map(d=>new Set(d[1]).size<d[1].length?1:0).sort((a,b)=>b-a).map(y=>`<i class="${y?'y':''}"></i>`).join('');
 const ST=T.map(t=>t.s),DI=T.map(t=>t.d);let cur=ST,hist=Array(18).fill(0),runs=0,sum=0,spin=0;
 const pairs=s=>{const m=new Map;let n=0;for(let i=0;i<s.length;i++){const k=DI[i]*1000+s[i],v=m.get(k)||0;n+=v;m.set(k,v+1)}return n},REAL=pairs(ST);
-const deal=()=>{const a=[...ST];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const deal=()=>{const a=[...ST];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}for(let i=0,j;i<a.length;i=j){for(j=i;DI[j]===DI[i];)j++;a.splice(i,j-i,...a.slice(i,j).sort((p,q)=>p-q))}return a}; // inside a day the order means nothing, so the same studios sit together
 const count=a=>{const n=pairs(a);hist[Math.min(17,n)]++;runs++;sum+=n;return n};
 function mini(){
   const q=$('mb'),w=q.clientWidth;if(!w)return;const n=w>620?31:19,k=(w-20)/n,rows=Math.ceil(291/n),r=Math.min(2,devicePixelRatio||1);q.style.height=rows*k+20+'px';q.width=w*r;q.height=(rows*k+20)*r;c=q.getContext('2d');c.setTransform(r,0,0,r,0,0);
   const m=new Map;cur.forEach((s,i)=>{const g=DI[i]*1000+s;m.set(g,(m.get(g)||0)+1)});
-  for(let i=0;i<291;i++){const x=10+(i%n+.5)*k,y=10+(Math.floor(i/n)+.5)*k,on=!spin&&m.get(DI[i]*1000+cur[i])>1,p=k*.98,t=spin?Math.floor(Math.random()*6):on&&cur!==ST?(cur[i]+DI[i])%6:T[i].k;
+  for(let i=0;i<291;i++){const R=Math.floor(i/n),x=10+((R%2?n-1-i%n:i%n)+.5)*k,y=10+(R+.5)*k,on=!spin&&m.get(DI[i]*1000+cur[i])>1,p=k*.98,t=spin?Math.floor(Math.random()*6):on&&cur!==ST?(cur[i]+DI[i])%6:T[i].k;
     c.globalAlpha=on||spin?1:.3;if(on)dot(x,y,k*.52,'#ffe14d');c.drawImage(SP[t],x-p*.45,y-p*.45,p*.9,p*.9);c.globalAlpha=1}
   c=c0;
 }
@@ -991,7 +1025,7 @@ function step(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(W&&S&&v
 function card(t,p,b){$('card').hidden=false;$('ct').textContent=t;$('cp').innerHTML=p;$('cp').hidden=!p;$('go').textContent=b}
 function ui(){
   const fin=S.p==='end',run=S.p==='play'||S.p==='pause';$('rt').hidden=$('md').hidden=!run;$('card').classList.toggle('fin',fin);$('res').hidden=!fin;cv.style.touchAction=S.p==='play'?'none':'auto';hudm();if(!run)$('nx').hidden=$('an').hidden=true;
-  if(S.p==='card')card('Which one did I play longer?','<b>Each gate has the name of a game I downloaded. Look at the names, guess which one I played longer and run through it.</b><span id="rl"><i>×2</i>I played it for a year or more<i>+30</i>a month or more<i class="n">−10</i>less than a month<i class="n">÷2</i>I dropped it the same day</span>My model guesses from the names too. At the end your crowd fights its crowd.','Start');
+  if(S.p==='card')card('Which one did I play longer?','<b>Each gate has the name of a game I downloaded. Look at the names, guess which one I played longer and run through it.</b>Steer with your mouse, your touchpad or the ←&nbsp;→&nbsp;keys. On a phone, drag with your finger.<span id="rl"><i>×2</i>I played it for a year or more<i>+30</i>a month or more<i class="n">−10</i>less than a month<i class="n">÷2</i>I dropped it the same day</span>My model guesses from the names too. At the end your crowd fights its crowd.','Start');
   else if(S.p==='pause')card('Paused','Take your time.','Keep going');
   else if(fin){card(S.res||'Here is what I found',S.res?`You picked the longer one ${S.hit} of 7 times. My model did it ${S.mhit} times.`:'','See the results');$('sco').textContent=$('ct').textContent}
   else $('card').hidden=true;
@@ -1132,7 +1166,7 @@ start();
 }
 
 // one page, four games: a game waits when it is out of sight and lines up when it starts
-document.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>go(b.dataset.to));
+document.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>roll(document.getElementById(b.dataset.to)));document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>go(b.dataset.play));
 for(const [n,p] of [['rain','r_'],['holes','b_'],['run','c_'],['pour','d_']]){const g=document.getElementById(p+'go');g.addEventListener('click',()=>{if(document.getElementById(p+'res').hidden)go(n)});
 new IntersectionObserver(e=>{if(e.at(-1).intersectionRatio<.4)document.getElementById(p+'ps')?.click()},{threshold:[0,.4]}).observe(document.querySelector('#'+n+' main'))}
 </script></body></html>
